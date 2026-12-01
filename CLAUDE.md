@@ -48,6 +48,8 @@ Templates use inheritance from `base.html`. Shared macros (post preview card, ta
 
 Shared assets are loaded via hardcoded absolute paths (`/shared/css/shared.css`, `/shared/js/main.js`). In production Nginx serves them; in local dev `app.py` proxies them.
 
+The home page's "Latest post" card is generated: `scripts/update_latest_post.py` rewrites the block between the `latest-post:start`/`end` markers in `index.html` from `get_posts()`. The deploy workflow runs it on every push to `main` and commits the change back, so publishing a post updates the home page with no extra step.
+
 ## Post frontmatter schema
 
 ```yaml

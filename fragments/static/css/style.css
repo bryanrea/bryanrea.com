@@ -122,9 +122,12 @@ main {
     border-bottom: none;
 }
 
+/* Vertical rhythm, measured baseline to next cap height: title, excerpt and
+   meta sit an even ~21px apart as one block, and the read-more link sits
+   about twice that below, so it reads as the entry's action. */
 .post-preview h2 {
     margin-top: 0;
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
 }
 
 .post-preview h2 a {
@@ -143,7 +146,8 @@ main {
     margin-bottom: var(--space-3);
 }
 
-.post-meta .post-reading-time::before {
+.post-meta .post-reading-time::before,
+.post-meta .post-tags::before {
     content: "·";
     /* Alt-text syntax mutes the dot for screen readers; browsers without
        support ignore this line and keep the plain declaration above. */
@@ -152,19 +156,67 @@ main {
     color: var(--color-muted-light);
 }
 
-/* .post-date / .post-reading-time get their type from `.label`; these classes
-   remain only as hooks for the dot separator above and meta layout. */
+/* .post-date / .post-reading-time / .post-tags get their type from `.label`;
+   these classes remain as hooks for the separator above and meta layout. */
+
+/* Tags trail the reading time as #hashtags in the label style, after the
+   same dot — on listing previews and in the post header alike. */
+.post-meta {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+}
+
+/* The meta line keeps the label's sans and muted color but drops the
+   uppercase and tracking, and steps up to --text-sm so lowercase stays
+   legible: "December 01, 2026 · 3 min read · #travel #design". */
+.post-meta .label {
+    font-size: var(--text-sm);
+    text-transform: none;
+    letter-spacing: normal;
+}
+/* Listing previews read title → excerpt → meta → read more. */
+.post-preview .post-meta {
+    margin-bottom: var(--space-5);
+}
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em; /* matches the .post-meta gap */
+}
+
+/* Inside the flex row the dot is its own item, so the gap spaces it. */
+.post-meta .post-tags::before {
+    margin-right: 0;
+}
+
+.post-tag {
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.post-tag::before {
+    content: "#";
+    /* Alt-text syntax keeps screen readers from announcing the hash. */
+    content: "#" / "";
+}
+
+.post-tag:hover {
+    color: var(--color-accent);
+}
 
 .post-excerpt {
     color: var(--color-ink-soft);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-1);
     font-size: var(--text-base);
 }
 
 /* Underline sits under the words only; on hover the arrow nudges outward
    and fills with the accent. Decoration props mirror the global `a` rule. */
+/* Same size as the excerpt above it, so the two don't sit a hair apart. */
 .read-more {
     display: inline-block;
+    font-size: var(--text-base);
     text-decoration: none;
 }
 
@@ -229,30 +281,6 @@ main {
     .read-more__head {
         transition: none;
     }
-}
-
-/* ===========================
-   Tags
-   =========================== */
-.tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-}
-
-/* .tag elements are styled by the shared `.pill` utility; `.tag` remains as a
-   semantic hook and for the layout rules below. */
-
-/* Tags sit below the read-more link on listing previews */
-.post-preview .tag-list {
-    margin-top: var(--space-4);
-}
-
-/* Tags centered under the meta row in the post header */
-.post-header .tag-list {
-    justify-content: center;
-    margin-top: var(--space-4);
 }
 
 .no-posts {
@@ -563,21 +591,9 @@ main {
     margin-bottom: var(--space-8);
 }
 
-/* A big display tag chip. Composes the shared `.pill` (sans, uppercase, border,
-   transition) and overrides only the display-scale chrome that makes it a
-   header rather than a small chip. */
-.tag-pill {
-    font-size: var(--text-2xl);
-    letter-spacing: normal;       /* override .pill's 0.07em tracking */
-    line-height: 1;
-    color: var(--color-accent);
-    padding: 0.35em 0.8em 0.29em; /* larger, em-based; optical — kept literal on purpose */
-    border-radius: 24px;
-    margin-top: var(--space-2);
+/* The tag as a hashtag in the display serif, matching the post headings. */
+.tag-title {
     margin-bottom: var(--space-3);
-    background-color: rgba(252, 248, 238, 0.3);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
 }
 
 /* Type from `.label`; this keeps only the zeroed margin. */
@@ -638,12 +654,6 @@ footer a:hover {
     header.hero {
         padding: var(--space-7) 0;
         margin-bottom: var(--space-7);
-    }
-
-    /* Chrome headings shrink via the shared `.display--*` mobile scale; only the
-       bespoke tag-pill chip needs its own mobile size. */
-    .tag-pill {
-        font-size: 1.85rem;
     }
 
     .post-nav {

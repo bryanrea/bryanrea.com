@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import tag_list %}
+{% from "_macros.html" import post_tags %}
 
 {% block title %}{{ post.title }} - Fragments{% endblock %}
 
@@ -45,11 +45,11 @@
         <h1 class="display display--xl">{{ post.title }}</h1>
         <div class="post-meta">
             <time class="post-date label" datetime="{{ post.date }}">
-                {{ post.date.strftime('%B %d, %Y') if post.date else 'No date' }}
+                {{ post.date|long_date if post.date else 'No date' }}
             </time>
             <span class="post-reading-time label">{{ post.reading_time }} min read</span>
+            {{ post_tags(post.tags) }}
         </div>
-        {{ tag_list(post.tags) }}
     </header>
 
     <div class="post-content">

@@ -161,8 +161,74 @@ main {
     font-size: var(--text-base);
 }
 
+/* Underline sits under the words only; on hover the arrow nudges outward
+   and fills with the accent. Decoration props mirror the global `a` rule. */
 .read-more {
     display: inline-block;
+    text-decoration: none;
+}
+
+.read-more__label {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-soft);
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.15s ease;
+}
+
+.read-more:focus-visible {
+    color: var(--color-accent);
+}
+
+.read-more:is(:hover, :focus-visible) .read-more__label {
+    text-decoration-color: var(--color-accent);
+}
+
+/* Hidden at rest; on hover or keyboard focus the shaft draws in from the left while the
+   head fades in and slides out to meet it. Its space is always reserved,
+   so nothing shifts. */
+.read-more__arrow {
+    width: 1em;
+    height: 0.75em;
+    vertical-align: -0.05em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.read-more__shaft,
+.read-more__head {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.read-more__shaft {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.read-more__head {
+    opacity: 0;
+    transform: translateX(-5px);
+}
+
+.read-more:is(:hover, :focus-visible) .read-more__shaft {
+    transform: scaleX(1);
+}
+
+.read-more:is(:hover, :focus-visible) .read-more__head {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .read-more__shaft,
+    .read-more__head {
+        transition: none;
+    }
 }
 
 /* ===========================

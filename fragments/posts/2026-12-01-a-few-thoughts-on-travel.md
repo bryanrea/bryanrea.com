@@ -7,7 +7,7 @@ tags: [travel, design, ai]
 
 I’ve been at GetYourGuide just shy of two months. It’s been a refreshing change from Google. I love the problem space (travel is fun), the people (diverse, international, curious), and the company culture (ambitious yet still human). There’s also a real sense of ownership and a drive to make things better.
 
-As I’ve shifted my attention from the creator economy to the travel space, I’ve been thinking a lot about how we plan, browse, and book trips. What stands out most is a fundamental mismatch: travel is emotional, tactile, and personal, yet most travel apps still treat it like buying a printer.
+As I’ve shifted my attention from the creator economy to the travel space, I’ve been thinking a lot about how we explore, decide, and book trips. What stands out most is a fundamental mismatch: travel is emotional, tactile, and personal, yet most travel apps still treat it like buying a printer.
 
 Here are just a few early observations on travel.
 

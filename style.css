@@ -310,9 +310,12 @@ main.home {
 }
 
 .latest-excerpt {
-  max-width: var(--measure-portfolio);
+  /* Matches the headline's measure so a one-sentence excerpt sits on one
+     line under it; pretty keeps longer ones from ending on a stray word. */
+  max-width: var(--measure-display);
   font-size: var(--text-lg);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* 06 · Contact — blobs mirrored from the intro card. */

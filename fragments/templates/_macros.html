@@ -1,24 +1,19 @@
 {# Reusable template fragments shared across listing and post pages. #}
 
-{% macro tag_list(tags) %}
+{# Hashtag tags that trail the date and reading time inside `.post-meta`. #}
+{% macro post_tags(tags) %}
 {% if tags %}
-<ul class="tag-list">
+<span class="post-tags label">
     {% for tag in tags %}
-    <li><a href="{{ url_for('fragments.tag', tag=tag) }}" class="tag pill">{{ tag }}</a></li>
+    <a href="{{ url_for('fragments.tag', tag=tag) }}" class="post-tag">{{ tag }}</a>
     {% endfor %}
-</ul>
+</span>
 {% endif %}
 {% endmacro %}
 
 {% macro post_preview(post) %}
 <article class="post-preview">
     <h2 class="display display--lg"><a href="{{ url_for('fragments.post', slug=post.slug) }}">{{ post.title }}</a></h2>
-    <div class="post-meta">
-        <time class="post-date label" datetime="{{ post.date }}">
-            {{ post.date.strftime('%B %d, %Y') if post.date else 'No date' }}
-        </time>
-        <span class="post-reading-time label">{{ post.reading_time }} min read</span>
-    </div>
 
     {% if post.excerpt %}
         <p class="post-excerpt">{{ post.excerpt }}</p>
@@ -26,7 +21,14 @@
         <p class="post-excerpt">{{ post.content[:150] }}...</p>
     {% endif %}
 
+    <div class="post-meta">
+        <time class="post-date label" datetime="{{ post.date }}">
+            {{ post.date|long_date if post.date else 'No date' }}
+        </time>
+        <span class="post-reading-time label">{{ post.reading_time }} min read</span>
+        {{ post_tags(post.tags) }}
+    </div>
+
     <a href="{{ url_for('fragments.post', slug=post.slug) }}" class="read-more" aria-label="Read more: {{ post.title }}"><span class="read-more__label">Read more</span> <svg class="read-more__arrow" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path class="read-more__shaft" d="M1 6H12"/><path class="read-more__head" d="M8 1.5 12.5 6 8 10.5"/></svg></a>
-    {{ tag_list(post.tags) }}
 </article>
 {% endmacro %}

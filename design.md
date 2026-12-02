@@ -126,7 +126,7 @@ to the nearest step when the scale was introduced.
 | `--space-1` | `0.25rem` | Post-nav label → title |
 | `--space-2` | `0.5rem` | Tag-list gap, list items, heading → body, résumé title → meta |
 | `--space-3` | `0.75rem` | Prose `h2` bottom, meta row bottom, figcaption, prev/next card padding |
-| `--space-4` | `1rem` | Paragraph bottom (résumé), tag-list top, nav gaps |
+| `--space-4` | `1rem` | Paragraph bottom (résumé), nav gaps |
 | `--space-5` | `1.25rem` | Paragraph bottom (prose & portfolio), blockquote indent |
 | `--space-6` | `1.5rem` | List indent, `pre` bottom, prev/next grid gap |
 | `--space-7` | `2rem` | Post-preview padding, blockquote / image / figure margins |
@@ -137,8 +137,8 @@ to the nearest step when the scale was introduced.
 | `--space-12` | `6rem` | Portfolio page bottom padding |
 
 **Documented literal exceptions** (intentionally not tokenized — optical tweaks):
-- **`.pill` padding** `0.26rem 0.5rem 0.14rem` and **`.tag-pill` padding**
-  `0.35em 0.8em 0.29em` — extra top padding re-centers uppercase glyphs.
+- **`.pill` padding** `0.26rem 0.5rem 0.14rem` — extra top padding re-centers
+  uppercase glyphs.
 - **Drop cap margins** `0.05rem 0.55rem 0 0` (float fallback) and `0 0.5rem 0 0`
   (`initial-letter`) — fitted to the cap.
 - **Inline `code` padding** `0.15rem 0.4rem` — hugs the inline glyphs.
@@ -236,8 +236,7 @@ chrome) stay on the site classes.
   counts, the post-nav labels.
 - **`.pill`** — small bordered uppercase chip (`--text-2xs`, `0.07em`, `8px`
   radius, hover to accent); `--accent` is the always-crimson variant. Used by
-  blog tags and the résumé download button. The tag-page heading composes
-  `.pill` with a bespoke `.tag-pill` shim for its larger, rounder display scale.
+  the résumé download button and the home case-study link.
 - **`.icon`** — an inline [Lucide](https://lucide.dev) SVG (ISC), pasted from
   the site with `class="icon"`, sized `--icon-size`, stroked in
   `currentColor`. Inline SVG rather than the Lucide web font, so a page only
@@ -383,17 +382,16 @@ padding** to optically center the uppercase glyphs. Hover darkens the border to
 full crimson.
 
 - `.resume-footer a` — "Download resume" (the canonical button).
-- `.tag` shares the same shape at a smaller size (see below).
 
 ### 7.3 Tags
 
 | Variant | Selector | Use | Look |
 |---------|----------|-----|------|
-| **Tag** | `.tag` | Inline tag chips on previews & post headers | `--text-2xs` (0.65rem) uppercase muted pill, `--color-rule` border, `8px` radius |
-| **Tag heading** | `.tag-pill` | The H1 of a tag page | Large `2.5rem` crimson pill, translucent cream fill + `blur(3px)`, `24px` radius |
+| **Tag** | `.post-tag` | Hashtags at the end of the meta line, on previews & post headers | Muted `--text-sm`, lowercase, CSS `#` prefix, no box; after a `·` |
+| **Tag heading** | `.tag-title` | The H1 of a tag page | `#tag` in the display serif (`.display--xl`), ink, centered; the `#` is hidden from screen readers |
 
-Tag hover: text → crimson, border → `--color-accent-soft`. Rendered in lists via
-the `tag_list()` macro in `_macros.html`.
+Tag hover: text → crimson. Rendered inside `.post-meta` via the `post_tags()`
+macro in `_macros.html`.
 
 ### 7.4 Cards
 
@@ -526,13 +524,18 @@ blog index. (Comments in the CSS explain how the `--space-8` top padding + body'
 ### Post listing (`.post-preview`)
 - Stacked, separated by `--color-rule` bottom borders.
 - Title `h2` `2.5rem`, ink, crimson on hover.
-- `.post-meta` — date + reading time, DM Sans `--text-xs` (0.78rem), uppercase,
-  `letter-spacing 0.1em`, muted; reading time separated by a `·`.
-- `.post-excerpt` `1.05rem`; `.read-more` "Read more →"; tags below.
+- Order: title → `.post-excerpt` (`1.05rem`) → `.post-meta` → `.read-more`
+  "Read more →".
+- `.post-meta` — date + reading time + tags in DM Sans `--text-sm`, muted,
+  normal case and tracking (it overrides `.label`'s uppercase): "December 01,
+  2026 · 3 min read · #travel #design". Tags are `.post-tag` links with a CSS
+  `#` prefix; crimson on hover. Same on the post header.
+- Rhythm (baseline to next cap height): title, excerpt and meta ~21px apart;
+  `.read-more` (`--text-base`) about twice that below.
 
 ### Post page (`.post-full`, `.post-header`)
-- **Centered header**: `h1` at `4.5rem` (`text-wrap: balance`), centered meta
-  row, centered tags. Post pages omit the site hero — the article is the focus.
+- **Centered header**: `h1` at `4.5rem` (`text-wrap: balance`), then a
+  centered meta row ending in the hashtags. Post pages omit the site hero — the article is the focus.
 - A `← All posts` back-link sits above the article.
 - `.post-content` — `1.05rem`, `line-height 1.75`:
   - **Drop cap** on the first paragraph's first letter — Fraunces, crimson,
@@ -548,11 +551,11 @@ blog index. (Comments in the CSS explain how the `--space-8` top padding + body'
   border to crimson with a soft-surface fill.
 
 ### Tags
-- `.tag` — small uppercase DM Sans pill, muted, `--color-rule` border, `8px`
-  radius; crimson + soft border on hover. (Extra top padding re-centers the
-  uppercase glyphs in the box — a recurring trick for all uppercase pills.)
-- Tag page header — `.tag-pill`, a large (`2.5rem`) translucent blurred pill in
-  crimson, with a `.tag-count` beneath.
+- `.post-tag` — hashtags trailing the meta line (`date · read time · #tag
+  #tag`), muted `--text-sm`, lowercase; crimson on hover. Same on previews and the post
+  header.
+- Tag page header — `.tag-title`, the tag as `#travel` in the display serif,
+  with a `.tag-count` beneath.
 
 ### Footer & 404
 - **Footer** (blog only) — top `--color-rule` border, centered, muted DM Sans
@@ -605,16 +608,16 @@ Experiments stay low-profile: not linked from the nav, left out of the sitemap,
   spacing step; gutters, nav padding, hero offsets, measures, and the résumé
   rail use the layout tokens. Snap a new value to the nearest step rather than
   inventing one. The only literals allowed are the documented optical exceptions
-  in §2 (pill / tag-pill padding, drop-cap margins, inline `code` padding, the
+  in §2 (pill padding, drop-cap margins, inline `code` padding, the
   hero tagline tuck and offsets, the `.post-meta` em gaps, blob positions) plus
   `0` / `auto` — each carries a "kept literal on purpose" comment in the CSS.
 - **One breakpoint: `768px`.** Lean on rem-based sizing + the `html` font-size
   step before reaching for a new media query.
 - **Crimson is precious.** It's the only saturated color — use it for emphasis,
-  hover, and a few signature accents (portfolio `h2`, drop cap, tag pill), not
+  hover, and a few signature accents (portfolio `h2`, drop cap), not
   as decoration.
 - **Uppercase pills need top padding.** Uppercase glyphs ride high in the line
-  box; `.tag`, `.tag-pill`, and `.resume-footer a` add extra top padding to
+  box; `.pill` and `.resume-footer a` add extra top padding to
   re-center them.
 - **Hero ↔ nav title are a pair.** If you change the hero `h1` selector,
   re-check the `IntersectionObserver` target in `shared/js/main.js`.

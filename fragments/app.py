@@ -58,6 +58,17 @@ def inject_site_urls():
 
     return {'absolute_url': absolute_url}
 
+
+@app.template_filter('long_date')
+def long_date(value):
+    """Format a date as "December 1, 2026" — no zero-padded day.
+
+    strftime's no-padding flag (%-d) is platform-specific, so the day is
+    built from the integer instead.
+    """
+    return f'{value:%B} {value.day}, {value.year}'
+
+
 # Configure for reverse proxy
 app.wsgi_app = ProxyFix(
     app.wsgi_app,
